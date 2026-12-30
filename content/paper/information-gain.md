@@ -1,464 +1,544 @@
 ---
 title: "信息增益"
-description: "先学习专利涉及的数学与算法基础，再以真实 Divoom 文章贯穿信息增益检测与发布门控的完整复现流程。"
+description: "基于 CN121764975B，以 Divoom 真实文章为案例，逐步复刻信息增益检测与发布门控流程。"
 order: 0
 updated: "2026-12-30"
 ---
 
 **SEO 内容信息增益：从专利复现到商业落地**
 
-**作者：**
-
-**研究时间：**
-
 **参考专利：** [CN121764975B](https://patentimages.storage.googleapis.com/d7/c8/d9/0e34a45fec4529/CN121764975B.pdf)
 
-## 项目概要
+**主案例：** [Do Digital Photo Frames Need Wi-Fi?](https://divoom.com/blogs/about-divoom-2/do-digital-photo-frames-need-wifi)
 
-### 研究目的
+## S1 共识建模
 
-### 研究范围
+<a id="step-01"></a>
 
-## 第一部分：专利涉及的数学与算法基础
+### Step 01 · 目标查询与 SERP 数据采集
 
-### 1.1 数学符号与基础运算
+**相关知识点：**
 
-#### 集合、元素与子集
+- [目标查询与搜索意图](/paper/s1/search-query/)
+- [SERP 与 Top-N 文档](/paper/s1/serp/)
+- [候选文档与 SERP 对照集](/paper/s1/candidate-document/)
+- [集合、元素、下标与集合运算](/paper/s1/set-notation/)
 
-#### 求和符号、下标与函数
+#### 输入数据
 
-#### 对数、指数与自然常数
+#### 专利流程与计算过程
 
-#### 最小值、最大值与指示函数
+#### Divoom 真实案例
 
-#### 专利中的数学符号对照
+#### 代码复现
 
-### 1.2 线性代数与向量
+#### 输出结果与验证
 
-#### 标量、向量与矩阵
+<a id="step-02"></a>
 
-#### 向量维度与向量空间
+### Step 02 · 网页清洗与逻辑段落分割
 
-#### 向量加法、点积与模长
+**相关知识点：**
 
-#### 欧氏距离与余弦相似度
+- [DOM 与 HTML 标签树](/paper/s1/dom/)
+- [跨页面模板去重](/paper/s1/template-deduplication/)
+- [Readability 正文抽取](/paper/s1/readability/)
+- [BERT 段落分类（可选）](/paper/s1/bert-paragraph-classification/)
+- [文本清洗与编码归一化](/paper/s1/text-normalization/)
+- [逻辑段落分割](/paper/s1/paragraph-segmentation/)
 
-#### 向量归一化与相似度范围
+#### 输入数据
 
-#### 手算练习：两个观点句的示例向量
+#### 专利流程与计算过程
 
-#### 专利中的应用位置：观点句表示与语义对齐
+#### Divoom 真实案例
 
-### 1.3 概率与统计基础
+#### 代码复现
 
-#### 随机变量、样本与事件
+#### 输出结果与验证
 
-#### 概率、频率与概率分布
+<a id="step-03"></a>
 
-#### 平均值与加权平均值
+### Step 03 · 段落级观点句分解
 
-#### 归一化与概率分布平滑
+**相关知识点：**
 
-#### 多次采样与经验概率估计
+- [观点句（Claim）与事实断言](/paper/s1/claim/)
+- [指令微调与约束生成](/paper/s1/llm-instruction-tuning/)
+- [JSON 结构化输出](/paper/s1/json-structured-output/)
+- [依存句法分析](/paper/s1/dependency-parsing/)
+- [指示函数与合法性判定](/paper/s1/indicator-function/)
+- [自然语言推理（NLI）](/paper/s1/natural-language-inference/)
+- [蕴含分数与语义忠实度](/paper/s1/entailment-fidelity/)
+- [阈值与规则判断](/paper/s1/threshold/)
+- [观点句集合与并集](/paper/s1/claim-union/)
 
-#### 手算练习：排名权重与语义簇概率
+#### 输入数据
 
-#### 专利中的应用位置：SERP 共识分布与证据聚合
+#### 专利流程与计算过程
 
-### 1.4 信息论与信息熵
+#### Divoom 真实案例
 
-#### 信息量与信息不确定性
+#### 代码复现
 
-#### 香农信息熵的定义与公式
+#### 输出结果与验证
 
-#### 概率分布变化如何影响熵
+<a id="step-04"></a>
 
-#### 归一化信息熵
+### Step 04 · 观点句语义向量化
 
-#### 信息论中的信息增益与 SEO 信息增益的区别
+**相关知识点：**
 
-#### 手算练习：不同概率分布的信息熵
+- [预训练模型、推理与训练](/paper/s1/pretrained-model/)
+- [Transformer](/paper/s1/transformer/)
+- [Embedding 与句子嵌入](/paper/s1/embedding/)
+- [Sentence-BERT](/paper/s1/sentence-bert/)
+- [标量、向量、矩阵与向量空间](/paper/s1/vector-matrix/)
+- [向量点积、模长与归一化](/paper/s1/dot-product-norm/)
+- [余弦相似度](/paper/s1/cosine-similarity/)
 
-#### 专利中的应用位置：生成不确定性
+#### 输入数据
 
-### 1.5 KL 散度与 Jensen-Shannon 散度
+#### 专利流程与计算过程
 
-#### 为什么要比较概率分布
+#### Divoom 真实案例
 
-#### KL 散度的定义、公式与非对称性
+#### 代码复现
 
-#### Jensen-Shannon 散度的推导与取值范围
+#### 输出结果与验证
 
-#### 零概率处理与平滑
+<a id="step-05"></a>
 
-#### 手算练习：两组语义概念分布的差异
+### Step 05 · 语义概念空间与文档概率分布
 
-#### 专利中的应用位置：宏观语义新颖性
+**相关知识点：**
 
-### 1.6 权重、函数与评分模型
+- [语义概念空间与概念向量](/paper/s1/semantic-concept-space/)
+- [聚类算法与聚类中心](/paper/s1/clustering/)
+- [LDA 主题模型（可选）](/paper/s1/lda/)
+- [BERTopic 主题模型（可选）](/paper/s1/bertopic/)
+- [概率、频率与离散概率分布](/paper/s1/probability-distribution/)
+- [指数、对数与自然常数](/paper/s1/exponential-logarithm/)
+- [Softmax 函数](/paper/s1/softmax/)
+- [温度参数](/paper/s1/temperature/)
+- [语义概念软分配 Q(v)](/paper/s1/soft-assignment/)
+- [平均池化与算术平均](/paper/s1/mean-pooling/)
+- [段落位置权重](/paper/s1/paragraph-weight/)
+- [加权求和与加权平均](/paper/s1/weighted-average/)
+- [归一化与归一化常数](/paper/s1/normalization/)
+- [概率分布平滑](/paper/s1/distribution-smoothing/)
+- [文档语义概念分布](/paper/s1/document-distribution/)
 
-#### 加权求和与加权平均的区别
+#### 输入数据
 
-#### 排名衰减函数
+#### 专利流程与计算过程
 
-#### Sigmoid 函数与分数映射
+#### Divoom 真实案例
 
-#### 阈值、硬规则与软评分
+#### 代码复现
 
-#### 逆文档频率及逆共现频率
+#### 输出结果与验证
 
-#### 手算练习：证据可靠性与联合评分
+<a id="step-06"></a>
 
-#### 专利中的应用位置：证据聚合、结构洞权重及发布门控
+### Step 06 · 排名加权与共识语义场
 
-### 1.7 图论与知识图谱数学基础
+**相关知识点：**
 
-#### 图、节点、边与三元组
+- [SERP 排名衰减权重](/paper/s1/rank-decay/)
+- [加权求和与加权平均](/paper/s1/weighted-average/)
+- [归一化与归一化常数](/paper/s1/normalization/)
+- [宏观共识语义分布](/paper/s1/consensus-distribution/)
+- [微观共识观点句库](/paper/s1/consensus-claim-bank/)
+- [共识观点句权重](/paper/s1/claim-weight/)
+- [共识语义场](/paper/s1/consensus-semantic-field/)
 
-#### 有向图、无向图与邻接矩阵
+#### 输入数据
 
-#### 节点度数、路径与中心性
+#### 专利流程与计算过程
 
-#### 节点相似性与共同邻居
+#### Divoom 真实案例
 
-#### 链接预测评分与节点嵌入
+#### 代码复现
 
-#### 结构洞在本专利中的定义
+#### 输出结果与验证
 
-#### 手算练习：候选缺失边与结构洞权重
+## S2 增益与证据验证
 
-#### 专利中的应用位置：知识图谱与结构洞增益
+<a id="step-07"></a>
 
-### 1.8 机器学习与 NLP 基础
+### Step 07 · 搜索意图相关性过滤
 
-#### 机器学习、深度学习与预训练模型的区别
+**相关知识点：**
 
-#### 模型训练、推理与置信度
+- [目标查询与搜索意图](/paper/s1/search-query/)
+- [余弦相似度](/paper/s1/cosine-similarity/)
+- [查询与观点句意图相关度](/paper/s2/intent-relevance/)
+- [阈值与规则判断](/paper/s1/threshold/)
 
-#### Transformer 与句子嵌入（Embedding）
+#### 输入数据
 
-#### 语义相似度与聚类算法
+#### 专利流程与计算过程
 
-#### 依存句法分析与事实断言抽取
+#### Divoom 真实案例
 
-#### 自然语言推理（NLI）：蕴含、中立、矛盾
+#### 代码复现
 
-#### 随机生成、采样与语义等价簇
+#### 输出结果与验证
 
-#### 命名实体识别、实体消歧与关系抽取
+<a id="step-08"></a>
 
-#### 图表示学习、知识图谱嵌入与链接预测
+### Step 08 · 语义对齐、冗余分类与残差新颖性
 
-#### 基础练习：调用现有模型而非从零训练
+**相关知识点：**
 
-### 1.9 实验验证基础
+- [语义对齐](/paper/s2/semantic-alignment/)
+- [最大值 Max 与 Argmax](/paper/s2/argmax-max/)
+- [冗余观点](/paper/s2/redundancy/)
+- [冲突候选与新增候选](/paper/s2/conflict-candidate/)
+- [残差新颖性 Δ(v)](/paper/s2/residual-novelty/)
 
-#### 基准模型、对照组与消融实验
+#### 输入数据
 
-#### 人工标注、验证集与独立测试集
+#### 专利流程与计算过程
 
-#### 准确率、精确率、召回率与 F1
+#### Divoom 真实案例
 
-#### 阈值校准与错误分析
+#### 代码复现
 
-#### 实验参数、模型版本与随机种子
+#### 输出结果与验证
 
-#### 如何记录真实实验结果
+<a id="step-09"></a>
 
-## 第二部分：基于真实 Divoom 文章的专利流程拆解与复现
+### Step 09 · 多源证据检索
 
-### 2.1 主案例准备：一篇真实的 Divoom 文章
+**相关知识点：**
 
-#### 研究对象
+- [多源证据检索与 RAG](/paper/s2/multi-source-retrieval/)
+- [布尔检索与自然语言查询](/paper/s2/boolean-query/)
+- [Top-K 排序与筛选](/paper/s2/top-k/)
+- [证据时间戳与有效期](/paper/s2/evidence-freshness/)
+- [独立信源与证据去重（应用补充）](/paper/s2/evidence-independence/)
 
-##### 暂定文章与来源
+#### 输入数据
 
-[Do Digital Photo Frames Need Wi-Fi?](https://divoom.com/blogs/about-divoom-2/do-digital-photo-frames-need-wifi)
+#### 专利流程与计算过程
 
-##### 目标搜索查询与用户意图
+#### Divoom 真实案例
 
-##### 候选文章版本与采集日期
+#### 代码复现
 
-##### 将已发布文章作为离线候选文档的实验边界
+#### 输出结果与验证
 
-#### 实验数据准备
+<a id="step-10"></a>
 
-##### 美国区 SERP Top N 快照
+### Step 10 · NLI 证据验证与权重聚合
 
-##### 排除候选文章自身及同源转载，防止数据泄漏
+**相关知识点：**
 
-##### SERP 文档完整正文与排名
+- [自然语言推理（NLI）](/paper/s1/natural-language-inference/)
+- [RoBERTa（NLI 可选模型）](/paper/s2/roberta/)
+- [DeBERTa（NLI 可选模型）](/paper/s2/deberta/)
+- [NLI 三分类概率](/paper/s2/nli-probabilities/)
+- [证据来源权威等级](/paper/s2/source-authority/)
+- [时效衰减因子](/paper/s2/time-decay/)
+- [证据语义相关性](/paper/s2/evidence-relevance/)
+- [证据原始权重与综合权重](/paper/s2/evidence-weight/)
+- [证据聚合支持度 Sup(v)](/paper/s2/support-score/)
+- [证据聚合冲突度 Con(v)](/paper/s2/contradiction-score/)
+- [高置信证据覆盖率](/paper/s2/evidence-coverage/)
 
-##### 独立证据来源：官方文档、第三方资料及用户体验
+#### 输入数据
 
-##### 保存原始数据与实验配置
+#### 专利流程与计算过程
 
-### 2.2 S1：构建 SERP 共识语义场
+#### Divoom 真实案例
 
-#### 步骤 1：采集 SERP 文档
+#### 代码复现
 
-##### 本步骤的业务目标
+#### 输出结果与验证
 
-##### 输入：目标查询与排名前 N 的页面
+<a id="step-11"></a>
 
-##### 实际案例：采集结果与来源记录
+### Step 11 · 生成不确定性与语义熵
 
-##### 代码实现与输出数据
+**相关知识点：**
 
-#### 步骤 2：正文清洗与段落拆分
+- [随机变量、随机采样与经验概率](/paper/s2/random-sampling/)
+- [LLM 解码参数与随机种子](/paper/s2/llm-decoding/)
+- [语义等价与语义簇](/paper/s2/semantic-equivalence/)
+- [信息论、信息量与信息增益](/paper/s2/information-theory/)
+- [香农信息熵](/paper/s2/shannon-entropy/)
+- [归一化语义熵](/paper/s2/semantic-entropy/)
 
-##### 输入：SERP 原文及 Divoom 候选文章
+#### 输入数据
 
-##### 清除导航、广告与模板噪声
+#### 专利流程与计算过程
 
-##### 实际案例：清洗前后的原始内容
+#### Divoom 真实案例
 
-##### 代码实现与验证
+#### 代码复现
 
-#### 步骤 3：提取观点句
+#### 输出结果与验证
 
-##### 输入：清洗后的段落
+<a id="step-12"></a>
 
-##### 规范化断言、句法校验与原文忠实度判断
+### Step 12 · 观点句可靠性评分
 
-##### 实际案例：逐条拆解 Divoom 文章的观点句
+**相关知识点：**
 
-##### 代码实现与观点句库输出
+- [Sigmoid 函数](/paper/s2/sigmoid/)
+- [缩放因子与可配置权重](/paper/s2/score-scale/)
+- [证据聚合支持度 Sup(v)](/paper/s2/support-score/)
+- [证据聚合冲突度 Con(v)](/paper/s2/contradiction-score/)
+- [高置信证据覆盖率](/paper/s2/evidence-coverage/)
+- [归一化语义熵](/paper/s2/semantic-entropy/)
+- [观点句可靠性 R(v)](/paper/s2/reliability-score/)
 
-#### 步骤 4：将观点句转换为语义向量
+#### 输入数据
 
-##### 输入：SERP 与候选文章观点句
+#### 专利流程与计算过程
 
-##### Embedding 模型选择与向量维度
+#### Divoom 真实案例
 
-##### 实际案例：同一观点的不同表达与向量
+#### 代码复现
 
-##### 代码实现与验证
+#### 输出结果与验证
 
-#### 步骤 5：构建语义概念分布
+<a id="step-13"></a>
 
-##### 输入：观点句的语义向量
+### Step 13 · 有效新增观点与宏观 EC-JSD
 
-##### 语义概念聚类、分布计算与归一化
+**相关知识点：**
 
-##### 实际案例：真实 SERP 的主题分布
+- [硬冲突规则](/paper/s2/hard-conflict/)
+- [有效新增观点句集合](/paper/s2/valid-novel-claims/)
+- [证据条件化候选语义分布](/paper/s2/conditional-distribution/)
+- [Kullback–Leibler 散度（KL）](/paper/s2/kl-divergence/)
+- [Jensen-Shannon 散度（JSD）](/paper/s2/js-divergence/)
+- [证据条件化 JSD（EC-JSD）](/paper/s2/ec-js-divergence/)
 
-##### 代码实现与输出数据
+#### 输入数据
 
-#### 步骤 6：排名加权与共识聚合
+#### 专利流程与计算过程
 
-##### 专利公式与数学原理对应
+#### Divoom 真实案例
 
-##### 实际案例：不同排名文档的权重计算
+#### 代码复现
 
-##### 代码实现：共识观点句库与共识语义分布
+#### 输出结果与验证
 
-##### S1 输出及中间数据检查
+## S3 知识图谱与结构洞
 
-### 2.3 S2：识别新增观点并验证可靠性
+<a id="step-14"></a>
 
-#### 步骤 7：判断搜索意图相关性
+### Step 14 · 实体识别、关系抽取与三元组
 
-##### 输入：目标查询与 Divoom 观点句
+**相关知识点：**
 
-##### 余弦相似度公式与意图过滤阈值
+- [实体、属性与关系](/paper/s3/entity/)
+- [命名实体识别（NER）](/paper/s3/named-entity-recognition/)
+- [开放域关系抽取](/paper/s3/relation-extraction/)
+- [知识三元组 (h,r,t)](/paper/s3/triple/)
+- [实体消歧与实体链接](/paper/s3/entity-disambiguation/)
 
-##### 实际案例：哪些观点相关，哪些离题
+#### 输入数据
 
-##### 代码实现与输出记录
+#### 专利流程与计算过程
 
-#### 步骤 8：语义对齐与新增观点识别
+#### Divoom 真实案例
 
-##### 输入：候选观点句与 SERP 共识观点句库
+#### 代码复现
 
-##### 最大语义相似度、冗余与冲突候选分类
+#### 输出结果与验证
 
-##### 实际案例：Divoom 文章与 SERP 共识逐句对照
+<a id="step-15"></a>
 
-##### 代码实现：新增候选与残差新颖性
+### Step 15 · 构建共识知识图谱
 
-#### 步骤 9：多源证据检索
+**相关知识点：**
 
-##### 输入：需要验证的候选观点
+- [图论、节点、边与邻接矩阵](/paper/s3/graph-theory/)
+- [知识图谱（Knowledge Graph）](/paper/s3/knowledge-graph/)
+- [共识知识图谱及边权重](/paper/s3/consensus-graph/)
 
-##### 检索查询设计、证据相关性及独立信源识别
+#### 输入数据
 
-##### 实际案例：查找支持或反驳文章观点的真实证据
+#### 专利流程与计算过程
 
-##### 代码实现与证据片段记录
+#### Divoom 真实案例
 
-#### 步骤 10：NLI 证据判断与聚合
+#### 代码复现
 
-##### 输入：证据片段与候选观点
+#### 输出结果与验证
 
-##### 支持、中立、矛盾概率及来源权重
+<a id="step-16"></a>
 
-##### 实际案例：证据支持度、冲突度与覆盖率计算
+### Step 16 · 图表示学习与链接预测
 
-##### 代码实现与验证
+**相关知识点：**
 
-#### 步骤 11：语义熵计算
+- [图表示学习与节点嵌入](/paper/s3/graph-representation/)
+- [图神经网络（GNN，可选）](/paper/s3/gnn/)
+- [知识图谱嵌入（KGE，可选）](/paper/s3/kg-embedding/)
+- [向量距离与关系向量](/paper/s3/vector-distance/)
+- [链接预测与评分 s(u,v)](/paper/s3/link-prediction/)
+- [基于距离的链接预测评分](/paper/s3/distance-link-score/)
+- [双线性形式与参数矩阵](/paper/s3/bilinear-form/)
+- [双线性链接预测评分](/paper/s3/bilinear-link-score/)
+- [向量拼接（Concat）](/paper/s3/vector-concatenation/)
+- [多层感知机（MLP）](/paper/s3/mlp/)
+- [神经网络链接预测评分](/paper/s3/neural-link-score/)
+- [结构洞与候选结构洞集合](/paper/s3/structural-hole/)
 
-##### 明确第一次语义熵所针对的候选文档及生成上下文
+#### 输入数据
 
-##### 如何为同一生成任务取得可比的生成变体
+#### 专利流程与计算过程
 
-##### 语义等价簇划分、经验概率与归一化熵
+#### Divoom 真实案例
 
-##### 实际案例：针对 Divoom 文章生成变体的语义稳定性
+#### 代码复现
 
-##### 逐步手算、代码实现与实验记录
+#### 输出结果与验证
 
-#### 步骤 12：观点句可靠性评分
+<a id="step-17"></a>
 
-##### 输入：证据聚合结果、证据覆盖率与语义熵
+### Step 17 · 结构洞权重与价值排序
 
-##### 专利的 Sigmoid 可靠性评分公式
+**相关知识点：**
 
-##### 实际案例：逐条计算 Divoom 新增观点的可靠性
+- [图中心性与节点重要性](/paper/s3/graph-centrality/)
+- [逆文档频率（IDF）](/paper/s3/inverse-document-frequency/)
+- [节点对逆共现频率（IDFpair）](/paper/s3/pair-idf/)
+- [节点对与目标查询的相关性](/paper/s3/pair-query-relevance/)
+- [结构洞权重](/paper/s3/structural-hole-weight/)
 
-##### 代码实现与阈值设置
+#### 输入数据
 
-#### 步骤 13：证据条件化 Jensen-Shannon 散度
+#### 专利流程与计算过程
 
-##### 筛选有效新增观点与重建候选语义分布
+#### Divoom 真实案例
 
-##### 专利 EC-JSD 公式与手动计算
+#### 代码复现
 
-##### 实际案例：真实共识分布与 Divoom 有效增益分布
+#### 输出结果与验证
 
-##### 代码实现与普通 JSD 对比
+<a id="step-18"></a>
 
-##### S2 输出及中间数据检查
+### Step 18 · 结构洞填补及增益计算
 
-### 2.4 S3：知识图谱与结构洞增益
+**相关知识点：**
 
-#### 步骤 14：实体识别与三元组提取
+- [结构洞关系匹配](/paper/s3/relation-matching/)
+- [证据支持的有效填补](/paper/s3/evidence-backed-filling/)
+- [有效填补指示函数](/paper/s3/filling-indicator/)
+- [基础结构洞增益](/paper/s3/structural-hole-gain/)
+- [归一化结构洞增益](/paper/s3/normalized-hole-gain/)
+- [Top-K 结构洞增益](/paper/s3/top-k-hole-gain/)
 
-##### 输入：SERP 共识观点与 Divoom 候选观点
+#### 输入数据
 
-##### 实体、属性、关系与归一化
+#### 专利流程与计算过程
 
-##### 实际案例：数字相框、Wi-Fi、存储与远程共享的关系
+#### Divoom 真实案例
 
-##### 代码实现与三元组记录
+#### 代码复现
 
-#### 步骤 15：构建共识知识图谱
+#### 输出结果与验证
 
-##### 节点、边及来源权重的设计
+## S4 评分与发布门控
 
-##### 实际案例：SERP 共识知识图谱的可视化
+<a id="step-19"></a>
 
-##### 代码实现与图谱质量检查
+### Step 19 · 计算观点句与文档的有效信息增益
 
-#### 步骤 16：链接预测与结构洞识别
+**相关知识点：**
 
-##### 专利评分函数与数学基础的对应关系
+- [残差新颖性 Δ(v)](/paper/s2/residual-novelty/)
+- [观点句可靠性 R(v)](/paper/s2/reliability-score/)
+- [指示函数与合法性判定](/paper/s1/indicator-function/)
+- [单条观点句有效信息增益](/paper/s4/effective-gain/)
+- [文档平均有效信息增益](/paper/s4/average-effective-gain/)
 
-##### 实际案例：寻找尚未明确描述的实体关系
+#### 输入数据
 
-##### 候选缺失边与预测阈值
+#### 专利流程与计算过程
 
-##### 代码实现与隐藏已知关系的验证
+#### Divoom 真实案例
 
-#### 步骤 17：结构洞权重与价值判断
+#### 代码复现
 
-##### 预测置信度、节点重要性、查询相关性与稀缺性
+#### 输出结果与验证
 
-##### 实际案例：结构洞排序及用户价值判断
+<a id="step-20"></a>
 
-##### 专利公式、手算与代码实现
+### Step 20 · 综合评分计算
 
-#### 步骤 18：有效填补与结构洞增益
+**相关知识点：**
 
-##### 将 Divoom 候选文章的关系与结构洞匹配
+- [基础结构洞增益](/paper/s3/structural-hole-gain/)
+- [证据条件化 JSD（EC-JSD）](/paper/s2/ec-js-divergence/)
+- [文档平均有效信息增益](/paper/s4/average-effective-gain/)
+- [归一化语义熵](/paper/s2/semantic-entropy/)
+- [信息增益联合评分](/paper/s4/joint-score/)
 
-##### 证据支持、有效填补与增益计算
+#### 输入数据
 
-##### 实际案例：文章填补了哪些知识缺口
+#### 专利流程与计算过程
 
-##### 基础、归一化与 Top-K 增益比较
+#### Divoom 真实案例
 
-##### 代码实现与 S3 输出验证
+#### 代码复现
 
-### 2.5 S4：联合评分与发布门控
+#### 输出结果与验证
 
-#### 步骤 19：计算平均有效信息增益
+<a id="step-21"></a>
 
-##### 残差新颖性、可靠性与有效性指示函数
+### Step 21 · 阈值设置与发布决策
 
-##### 实际案例：逐条有效增益及文档平均值
+**相关知识点：**
 
-##### 专利公式、手算与代码实现
+- [阈值与规则判断](/paper/s1/threshold/)
+- [硬冲突规则](/paper/s2/hard-conflict/)
+- [阈值校准与权重选择（应用补充）](/paper/s4/threshold-calibration/)
+- [发布门控规则](/paper/s4/release-gate/)
+- [PASS / REWRITE / REJECT](/paper/s4/gate-decisions/)
 
-#### 步骤 20：计算联合评分
+#### 输入数据
 
-##### 输入：结构洞增益、EC-JSD、平均有效增益与语义熵
+#### 专利流程与计算过程
 
-##### 专利联合评分公式及权重设置
+#### Divoom 真实案例
 
-##### 实际案例：计算 Divoom 文章的综合评分
+#### 代码复现
 
-##### 代码实现与各项分数记录
+#### 输出结果与验证
 
-#### 步骤 21：执行发布决策
+<a id="step-22"></a>
 
-##### PASS、REWRITE、REJECT 的规则与优先级
+### Step 22 · 结构化证据包及最终输出
 
-##### 实际案例：候选文章是否通过质量门控
+**相关知识点：**
 
-##### 代码实现、阈值校准与人工复核
+- [结构化证据包](/paper/s4/evidence-package/)
+- [可解释性、可追溯性与审核记录](/paper/s4/audit-trail/)
 
-#### 步骤 22：生成结构化证据报告
+#### 输入数据
 
-##### 观点句、共识匹配、证据链与可靠性记录
+#### 专利流程与计算过程
 
-##### 结构洞填补记录与综合评分
+#### Divoom 真实案例
 
-##### 实际案例：完整的 Divoom 文章信息增益报告
+#### 代码复现
 
-##### 代码实现与可追溯性检查
+#### 输出结果与验证
 
-### 2.6 完整流程验证与商业应用
+## 完整流程复跑
 
-#### 端到端复跑
+### 最终信息增益报告
 
-##### 从真实输入到最终输出的完整记录
+### 人工审核与对照验证
 
-##### 每个阶段的实际数据与错误检查
-
-##### 算法参数、模型版本与运行成本
-
-#### 对照实验与结果验证
-
-##### 与人工 SEO 内容质量评价对照
-
-##### 同义改写、无证据新增与真实有效新增的对照样本
-
-##### 逐项消融与误判分析
-
-##### 结果能支持哪些结论、不能支持哪些结论
-
-#### 业务落地与下一步
-
-##### 如何将检测模块接入 Divoom 内容生产流水线
-
-##### 重写反馈、人工审核与发布前检测
-
-##### 单篇检测时间、API 成本与规模化可行性
-
-##### 对专利方法的改进与后续研究
+### 商业接入与成本记录
 
 ## 参考资料
-
-### 专利原文与相关数学理论
-
-### 原始研究论文与技术文档
-
-### Divoom 案例与外部证据来源
-
-## 附录
-
-### 数学公式与术语索引
-
-### 数据、代码与实验复现记录
