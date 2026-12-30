@@ -12,6 +12,7 @@ export const sections = [
   { id: 'link-graph', label: '链接图谱', groups: [['concepts', '概览'], ['spec', '规范'], ['examples', '实例']] },
   { id: 'brand-entity-audit', label: '品牌实体检测', groups: [['concepts', '概念'], ['spec', '规范'], ['examples', '案例']] },
   { id: 'link-automation', label: '链接自动化', groups: [['concepts', '概念'], ['spec', '规范'], ['examples', '示例']] },
+  { id: 'paper', label: '论文' },
 ];
 
 /* 以后再加栏目：把对应那行移进上面的数组，并建好 content/<id>/index.md
